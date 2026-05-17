@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiCon Angola — Construção Civil, Carpintaria & Serralheria</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --orange: #E8830A;
+  --orange2: #F5A832;
+  --black: #0D0D0D;
+  --dark: #161616;
+  --dark2: #1F1F1F;
+  --white: #FFFFFF;
+  --light: #F5F5F5;
+  --text: #999999;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  padding: 18px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13,13,13,0.97);
+  border-bottom: 2px solid var(--orange);
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 42px; height: 42px; background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 900; color: var(--black);
+}
+.logo-text { font-weight: 800; font-size: 1.1rem; color: var(--white); line-height: 1.1; }
+.logo-text small { display: block; font-size: 0.5rem; font-weight: 400; color: var(--orange); letter-spacing: 3px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-cta { background: var(--orange) !important; color: var(--black) !important; padding: 10px 22px; font-weight: 700 !important; }
+.nav-cta:hover { background: var(--orange2) !important; color: var(--black) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  background: var(--black);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+  filter: brightness(0.25);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(13,13,13,0.98) 40%, rgba(13,13,13,0.4) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 140px 60px 80px; max-width: 700px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,131,10,0.15); border: 1px solid rgba(232,131,10,0.4);
+  color: var(--orange); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; padding: 8px 16px; margin-bottom: 28px;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 900; line-height: 1.05; margin-bottom: 20px; }
+.hero h1 .orange { color: var(--orange); }
+.hero-desc { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 40px; font-weight: 300; max-width: 480px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+.btn-main {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--orange); color: var(--black);
+  padding: 15px 32px; text-decoration: none;
+  font-size: 0.82rem; font-weight: 800; transition: all 0.3s;
+}
+.btn-main:hover { background: var(--orange2); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+  padding: 15px 32px; text-decoration: none;
+  font-size: 0.82rem; font-weight: 500; transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+.hero-stats { display: flex; gap: 40px; }
+.hero-stat { border-left: 3px solid var(--orange); padding-left: 16px; }
+.hero-stat-num { font-size: 1.8rem; font-weight: 900; color: var(--orange); line-height: 1; }
+.hero-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+/* SERVICOS */
+.servicos { padding: 100px 60px; background: var(--dark); }
+.sec-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.sec-label::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+.sec-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+.sec-title .orange { color: var(--orange); }
+.sec-desc { font-size: 0.9rem; color: var(--text); line-height: 1.8; font-weight: 300; }
+.servicos-header { max-width: 1300px; margin: 0 auto 60px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.servicos-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.servico-card {
+  background: var(--dark2); padding: 44px 36px;
+  border-top: 3px solid transparent; transition: all 0.4s; position: relative; overflow: hidden;
+}
+.servico-card:hover { border-top-color: var(--orange); transform: translateY(-4px); }
+.servico-img {
+  width: 100%; height: 200px; object-fit: cover; margin-bottom: 24px;
+  filter: brightness(0.7); transition: filter 0.4s;
+}
+.servico-card:hover .servico-img { filter: brightness(0.9); }
+.servico-num { font-size: 3rem; font-weight: 900; color: rgba(232,131,10,0.08); line-height: 1; margin-bottom: 12px; }
+.servico-title { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.servico-desc { font-size: 0.82rem; color: var(--text); line-height: 1.8; font-weight: 300; }
+.servico-link { display: inline-flex; align-items: center; gap: 6px; color: var(--orange); font-size: 0.75rem; font-weight: 700; text-decoration: none; margin-top: 20px; letter-spacing: 1px; text-transform: uppercase; transition: gap 0.3s; }
+.servico-link:hover { gap: 10px; }
+
+/* SOBRE */
+.sobre {
+  padding: 100px 60px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1300px; margin: 0 auto;
+}
+.sobre-imgs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 8px; }
+.sobre-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); transition: filter 0.3s; }
+.sobre-img:hover { filter: brightness(1); }
+.sobre-img:first-child { grid-row: span 2; }
+.sobre-text { }
+.sobre-quote {
+  background: var(--dark2); border-left: 4px solid var(--orange);
+  padding: 24px 28px; margin-top: 32px;
+  font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic; line-height: 1.7;
+}
+.sobre-features { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.sobre-feature { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 300; }
+.sobre-feature::before { content: '✓'; width: 24px; height: 24px; background: var(--orange); color: var(--black); font-weight: 900; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* GALERIA */
+.galeria { padding: 100px 60px; background: var(--dark); }
+.galeria-inner { max-width: 1300px; margin: 0 auto; }
+.galeria-header { margin-bottom: 48px; }
+.galeria-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 220px 220px; gap: 8px; }
+.galeria-item { position: relative; overflow: hidden; cursor: pointer; }
+.galeria-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: all 0.4s; }
+.galeria-item:hover img { filter: brightness(1); transform: scale(1.05); }
+.galeria-item:first-child { grid-column: span 2; grid-row: span 2; }
+.galeria-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.9), transparent);
+  padding: 20px 16px 12px; font-size: 0.75rem; font-weight: 600;
+  color: var(--white); letter-spacing: 1px; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.3s;
+}
+.galeria-item:hover .galeria-label { opacity: 1; }
+
+/* PROCESSO */
+.processo { padding: 100px 60px; background: var(--black); }
+.processo-inner { max-width: 1300px; margin: 0 auto; }
+.processo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 60px; }
+.processo-step {
+  background: var(--dark2); padding: 40px 28px;
+  border-top: 3px solid rgba(232,131,10,0.2);
+  position: relative; transition: all 0.4s;
+}
+.processo-step:hover { border-top-color: var(--orange); }
+.processo-num { font-size: 3.5rem; font-weight: 900; color: rgba(232,131,10,0.1); line-height: 1; margin-bottom: 16px; }
+.processo-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+.processo-title { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.processo-desc { font-size: 0.8rem; color: var(--text); line-height: 1.7; font-weight: 300; }
+
+/* CTA */
+.cta {
+  padding: 120px 60px; text-align: center;
+  background: var(--orange); position: relative; overflow: hidden;
+}
+.cta-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1600&q=80') center/cover; opacity: 0.1; }
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta .sec-label { justify-content: center; color: rgba(0,0,0,0.5); }
+.cta .sec-label::before { background: rgba(0,0,0,0.3); }
+.cta .sec-title { color: var(--black); }
+.cta-desc { font-size: 0.9rem; color: rgba(0,0,0,0.6); line-height: 1.8; margin-bottom: 48px; font-weight: 400; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-dark { display: inline-flex; align-items: center; gap: 10px; background: var(--black); color: var(--white); padding: 16px 36px; text-decoration: none; font-size: 0.82rem; font-weight: 700; transition: all 0.3s; }
+.btn-dark:hover { background: var(--dark2); transform: translateY(-2px); }
+.btn-white { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--black); border: 2px solid rgba(0,0,0,0.3); padding: 14px 36px; text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: all 0.3s; }
+.btn-white:hover { border-color: var(--black); background: rgba(0,0,0,0.08); }
+
+/* CONTACTO */
+.contacto { padding: 100px 60px; background: var(--dark); }
+.contacto-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+.contact-icon { width: 46px; height: 46px; flex-shrink: 0; background: rgba(232,131,10,0.1); border: 1px solid rgba(232,131,10,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.contact-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.contact-value { font-size: 0.88rem; color: rgba(255,255,255,0.7); font-weight: 400; line-height: 1.6; }
+.form-box { background: var(--dark2); padding: 44px; }
+.f-group { margin-bottom: 16px; }
+.f-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 6px; display: block; }
+.f-input { width: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); font-family: 'Poppins', sans-serif; font-size: 0.85rem; color: var(--white); outline: none; transition: border-color 0.3s; }
+.f-input:focus { border-color: var(--orange); }
+textarea.f-input { height: 100px; resize: none; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.f-submit { width: 100%; padding: 14px; background: var(--orange); color: var(--black); border: none; font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 4px; }
+.f-submit:hover { background: var(--orange2); }
+
+/* FOOTER */
+footer { background: var(--black); padding: 60px; border-top: 3px solid var(--orange); }
+.footer-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 40px; }
+.footer-brand p { color: rgba(255,255,255,0.3); font-size: 0.82rem; line-height: 1.8; margin-top: 14px; font-weight: 300; }
+.footer-col h4 { font-size: 0.62rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.82rem; font-weight: 300; transition: color 0.3s; }
+.footer-col ul li a:hover { color: var(--orange); }
+.footer-bottom { max-width: 1300px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { color: rgba(255,255,255,0.25); font-size: 0.72rem; }
+.footer-bottom .orange { color: var(--orange); font-weight: 600; }
+
+/* WA */
+.wa { position: fixed; bottom: 28px; right: 28px; z-index: 200; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 6px 24px rgba(37,211,102,0.4); animation: waF 3s ease-in-out infinite; }
+@keyframes waF { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 110px 20px 60px; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .hero-btns { flex-direction: column; }
+  .btn-main, .btn-ghost { width: 100%; justify-content: center; }
+  .servicos { padding: 60px 20px; }
+  .servicos-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .servicos-grid { grid-template-columns: 1fr; }
+  .sobre { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+  .sobre-imgs { grid-template-rows: 180px 180px; }
+  .galeria { padding: 60px 20px; }
+  .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .galeria-item:first-child { grid-column: span 2; grid-row: span 1; }
+  .galeria-item img { height: 160px; }
+  .processo { padding: 60px 20px; }
+  .processo-grid { grid-template-columns: 1fr; gap: 12px; }
+  .cta { padding: 60px 20px; }
+  .cta-btns { flex-direction: column; }
+  .btn-dark, .btn-white { width: 100%; justify-content: center; }
+  .contacto { padding: 60px 20px; }
+  .contacto-inner { grid-template-columns: 1fr; gap: 40px; }
+  .form-box { padding: 28px 20px; }
+  .f-row { grid-template-columns: 1fr; }
+  footer { padding: 40px 20px 28px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .wa { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">SC</div>
+    <div class="logo-text">ServiCon<small>Construção & Serviços · Angola</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre Nós</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/244900000000" class="nav-cta">Pedir Orçamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Luanda, Angola · Serviços Profissionais</div>
+    <h1>Construímos<br>com <span class="orange">Qualidade</span><br>& Precisão</h1>
+    <p class="hero-desc">Especialistas em Construção Civil, Carpintaria, Serralheria e muito mais. Transformamos as suas ideias em realidade com profissionalismo e excelência.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/244900000000" class="btn-main">💬 Pedir Orçamento Grátis</a>
+      <a href="#galeria" class="btn-ghost">Ver Trabalhos →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">150+</div>
+        <div class="hero-stat-label">Obras Concluídas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">8+</div>
+        <div class="hero-stat-label">Anos de Experiência</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Clientes Satisfeitos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICOS -->
+<section id="servicos" class="servicos">
+  <div class="servicos-header">
+    <div>
+      <div class="sec-label">O que Fazemos</div>
+      <h2 class="sec-title">Nossos <span class="orange">Serviços</span></h2>
+    </div>
+    <p style="color:var(--text); font-size:0.88rem; max-width:280px; font-weight:300; line-height:1.7;">Oferecemos soluções completas para todos os seus projectos de construção e acabamentos.</p>
+  </div>
+  <div class="servicos-grid">
+    <div class="servico-card">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Construção Civil" class="servico-img">
+      <div class="servico-num">01</div>
+      <div class="servico-title">Construção Civil</div>
+      <p class="servico-desc">Construção e remodelação de moradias, edifícios comerciais e obras de grande porte com materiais de qualidade e mão-de-obra especializada.</p>
+      <a href="https://wa.me/244900000000" class="servico-link">Pedir Orçamento →</a>
+    </div>
+    <div class="servico-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Carpintaria" class="servico-img">
+      <div class="servico-num">02</div>
+      <div class="servico-title">Carpintaria</div>
+      <p class="servico-desc">Móveis sob medida, portas, janelas, tecto em madeira e todo o tipo de trabalho em carpintaria com acabamento premium e durabilidade garantida.</p>
+      <a href="https://wa.me/244900000000" class="servico-link">Pedir Orçamento →</a>
+    </div>
+    <div class="servico-card">
+      <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80" alt="Serralheria" class="servico-img">
+      <div class="servico-num">03</div>
+      <div class="servico-title">Serralheria</div>
+      <p class="servico-desc">Portões, grades, escadas metálicas, estruturas em ferro e alumínio. Trabalhos em metal com precisão e resistência para qualquer aplicação.</p>
+      <a href="https://wa.me/244900000000" class="servico-link">Pedir Orçamento →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre">
+    <div class="sobre-imgs">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Trabalho" class="sobre-img">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Carpintaria" class="sobre-img">
+      <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&q=80" alt="Serralheria" class="sobre-img">
+    </div>
+    <div class="sobre-text">
+      <div class="sec-label">Sobre Nós</div>
+      <h2 class="sec-title">Experiência que <span class="orange">faz a diferença</span></h2>
+      <p class="sec-desc">Com mais de 8 anos de experiência no mercado angolano, a ServiCon é referência em construção civil, carpintaria e serralheria em Luanda. Trabalhamos com profissionalismo, rigor e dedicação em cada projecto.</p>
+      <div class="sobre-quote">
+        "Cada obra que entregamos é a nossa assinatura. Por isso fazemos sempre com o máximo de qualidade."
+      </div>
+      <div class="sobre-features">
+        <div class="sobre-feature">Mão-de-obra qualificada e certificada</div>
+        <div class="sobre-feature">Materiais de alta qualidade</div>
+        <div class="sobre-feature">Orçamento gratuito e sem compromisso</div>
+        <div class="sobre-feature">Prazo de entrega garantido</div>
+        <div class="sobre-feature">Suporte e acompanhamento pós-obra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="galeria">
+  <div class="galeria-inner">
+    <div class="galeria-header">
+      <div class="sec-label">Portfólio</div>
+      <h2 class="sec-title">Nossos <span class="orange">Trabalhos</span></h2>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Obra 1">
+        <div class="galeria-label">Construção Civil</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Obra 2">
+        <div class="galeria-label">Carpintaria</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&q=80" alt="Obra 3">
+        <div class="galeria-label">Serralheria</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80" alt="Obra 4">
+        <div class="galeria-label">Remodelação</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400&q=80" alt="Obra 5">
+        <div class="galeria-label">Acabamentos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo">
+  <div class="processo-inner">
+    <div class="sec-label">Como Trabalhamos</div>
+    <h2 class="sec-title">Processo <span class="orange">Simples</span> & Eficiente</h2>
+    <div class="processo-grid">
+      <div class="processo-step">
+        <div class="processo-num">01</div>
+        <span class="processo-icon">📞</span>
+        <div class="processo-title">Contacto</div>
+        <p class="processo-desc">Entra em contacto pelo WhatsApp e descreve o teu projecto. Respondemos rapidamente.</p>
+      </div>
+      <div class="processo-step">
+        <div class="processo-num">02</div>
+        <span class="processo-icon">🔍</span>
+        <div class="processo-title">Visita & Avaliação</div>
+        <p class="processo-desc">Fazemos uma visita ao local para avaliar e preparar o melhor orçamento sem compromisso.</p>
+      </div>
+      <div class="processo-step">
+        <div class="processo-num">03</div>
+        <span class="processo-icon">📋</span>
+        <div class="processo-title">Orçamento</div>
+        <p class="processo-desc">Apresentamos orçamento detalhado com prazo e materiais. Transparência total.</p>
+      </div>
+      <div class="processo-step">
+        <div class="processo-num">04</div>
+        <span class="processo-icon">🏗️</span>
+        <div class="processo-title">Execução & Entrega</div>
+        <p class="processo-desc">Executamos com qualidade e entregamos no prazo acordado com garantia total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <div class="sec-label">Pronto para começar?</div>
+    <h2 class="sec-title">Tem um projecto<br>em mente?</h2>
+    <p class="cta-desc">Fale connosco hoje mesmo e receba um orçamento gratuito para o seu projecto de construção, carpintaria ou serralheria.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/244900000000" class="btn-dark">💬 Falar pelo WhatsApp</a>
+      <a href="#contacto" class="btn-white">Ver Contactos</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <div class="contacto-inner">
+    <div>
+      <div class="sec-label">Contacto</div>
+      <h2 class="sec-title">Fale <span class="orange">Connosco</span></h2>
+      <p class="sec-desc" style="margin-bottom:40px;">Estamos disponíveis para responder às suas questões e elaborar o melhor orçamento para o seu projecto.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Localização</div>
+          <div class="contact-value">Luanda, Angola</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Telefone / WhatsApp</div>
+          <div class="contact-value">(+244) 900 000 000</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <div class="contact-label">Horário</div>
+          <div class="contact-value">Segunda a Sábado: 7h — 18h</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-box">
+      <div class="f-row">
+        <div class="f-group">
+          <label class="f-label">Nome</label>
+          <input type="text" class="f-input" placeholder="O seu nome">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Telefone</label>
+          <input type="text" class="f-input" placeholder="+244 ...">
+        </div>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Tipo de Serviço</label>
+        <select class="f-input" style="color:white;">
+          <option style="background:#1F1F1F;">Construção Civil</option>
+          <option style="background:#1F1F1F;">Carpintaria</option>
+          <option style="background:#1F1F1F;">Serralheria</option>
+          <option style="background:#1F1F1F;">Outro Serviço</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Descrição do Projecto</label>
+        <textarea class="f-input" placeholder="Descreva o seu projecto..."></textarea>
+      </div>
+      <button class="f-submit" onclick="window.open('https://wa.me/244900000000','_blank')">Pedir Orçamento Grátis →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">SC</div>
+        <div class="logo-text">ServiCon<small>Construção & Serviços · Angola</small></div>
+      </a>
+      <p>Especialistas em Construção Civil, Carpintaria e Serralheria em Luanda, Angola. Qualidade e profissionalismo em cada obra.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Construção Civil</a></li>
+        <li><a href="#">Carpintaria</a></li>
+        <li><a href="#">Serralheria</a></li>
+        <li><a href="#">Remodelação</a></li>
+        <li><a href="#">Acabamentos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">📍 Luanda, Angola</a></li>
+        <li><a href="#">📞 +244 900 000 000</a></li>
+        <li><a href="#">⏰ Seg–Sáb: 7h–18h</a></li>
+        <li><a href="https://wa.me/244900000000">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ServiCon Angola · Todos os direitos reservados</p>
+    <p class="orange">Desenvolvido pela EdSites 🇦🇴</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/244900000000" class="wa" title="WhatsApp">💬</a>
+
+</body>
+</html>
